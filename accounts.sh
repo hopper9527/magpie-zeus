@@ -15,7 +15,11 @@ add_account() {
                 return 3
             fi
             ;;
-        codex|claude|gemini|copilot)
+        claude)
+            printf '%s\n' 'Magpie 提示 Claude 订阅有封号风险。请在「供应商 → ＋ 添加供应商 → Claude」先阅读风险提示。'
+            return 0
+            ;;
+        codex|gemini|copilot)
             printf '%s\n' '请仅在厂商官方页面授权，按 Magpie 提示完成登录。'
             magpie accounts add "$1" || return 1
             ;;
@@ -38,7 +42,7 @@ while :; do
     printf '\n%s\n\n' '  magpie-zeus   添加账号'
     printf '%s\n' '  1   宙斯 Zeus API Key' \
         '  2   ChatGPT' \
-        '  3   Claude（需保留本机 Claude Code）' \
+        '  3   Claude（查看账号风险提示）' \
         '  4   Gemini Code Assist（需符合条件的 Google Cloud 项目）' \
         '  5   GitHub Copilot' \
         '  0   退出'

@@ -12,12 +12,12 @@ echo   magpie-zeus   Accounts
 echo.
 echo   1   Zeus API Key
 echo   2   ChatGPT
-echo   3   Claude - keep Claude Code installed
+echo   3   Claude - see account restriction warning in Magpie
 echo   4   Gemini Code Assist - requires an eligible Google Cloud project
 echo   5   GitHub Copilot
 echo   0   Exit
 echo.
-echo   Official accounts do not need a Zeus key. Sign in on the provider website.
+echo   Use the provider site for official sign-in. Never enter official credentials at a Zeus prompt.
 "%SystemRoot%\System32\choice.exe" /c 012345 /n /m "  Select [0-5] "
 if errorlevel 7 exit /b 1
 if errorlevel 6 goto copilot
@@ -43,9 +43,8 @@ echo In Magpie Agent, select a model starting with codex/
 goto menu
 
 :claude
-"%cli%" accounts add claude
-if errorlevel 1 goto failed
-echo In Magpie Agent, select a model starting with claude/
+echo Claude subscriptions may face account restrictions.
+echo Read the warning in Magpie under Providers - Add provider - Claude.
 goto menu
 
 :gemini

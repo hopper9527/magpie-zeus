@@ -1,35 +1,25 @@
 @echo off
-setlocal DisableDelayedExpansion
-chcp 65001 >nul
+setlocal EnableExtensions DisableDelayedExpansion
 title magpie-zeus
-where.exe magpie.com >nul 2>&1
-if errorlevel 1 goto missing
+for %%I in (magpie.com) do set "cli=%%~$PATH:I"
+if not defined cli goto missing
 if not exist "%~dp0package.json" goto incomplete
 if not exist "%~dp0opencode.mjs" goto incomplete
-echo 安装 magpie-zeus。请将本文件夹保留在当前位置。
-echo 登录时只需输入 Zeus API Key。密钥由 Magpie 保存。
-magpie.com plugin add "%~dp0." <nul
+if not exist "%~dp0Accounts.cmd" goto incomplete
+echo Installing magpie-zeus. Keep the extracted folder in this location.
+"%cli%" plugin add "%~dp0." <nul
 if errorlevel 1 goto failed
-:login
-magpie.com plugin login zeus-api
-if errorlevel 1 goto failed
-magpie.com provider refresh zeus-api
-if errorlevel 1 goto failed
-choice /c YN /n /m "是否继续添加另一把 Zeus 密钥？[Y/N] "
-if errorlevel 2 goto done
-if errorlevel 1 goto login
-:done
-echo 已完成。请在 Magpie 里为智能体选择 zeus-api/ 开头的模型。
-pause
-exit /b 0
+echo Installed. Choose an account below or press 0 to exit.
+"%~dp0Accounts.cmd"
+exit /b 1
 :missing
-echo 找不到 Magpie 命令行。请先安装 Magpie，或在应用中直接添加本文件夹。
+echo Cannot find magpie.com on PATH. Install the Magpie CLI and try again.
 goto error
 :incomplete
-echo 请先完整解压压缩包，再运行安装程序。
+echo Please extract the entire ZIP file before starting the installer.
 goto error
 :failed
-echo 安装、登录或刷新未完成。请查看上方提示，检查网络、密钥和 Magpie 版本。
+echo Installation failed. Check the Magpie message above and try again.
 :error
 pause
 exit /b 1

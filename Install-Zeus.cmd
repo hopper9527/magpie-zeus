@@ -1,12 +1,12 @@
 @echo off
 setlocal DisableDelayedExpansion
 chcp 65001 >nul
-title Zeus-API for Magpie
+title magpie-zeus
 where.exe magpie.com >nul 2>&1
 if errorlevel 1 goto missing
 if not exist "%~dp0package.json" goto incomplete
 if not exist "%~dp0opencode.mjs" goto incomplete
-echo 安装 Zeus-API 宙斯。请将本文件夹保留在当前位置。
+echo 安装 magpie-zeus。请将本文件夹保留在当前位置。
 echo 登录时只需输入 Zeus API Key。密钥由 Magpie 保存。
 magpie.com plugin add "%~dp0." <nul
 if errorlevel 1 goto failed

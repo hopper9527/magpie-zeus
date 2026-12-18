@@ -1,7 +1,7 @@
 {
   "name": "@hopper9527/opencode-zeus-api-auth",
-  "version": "0.1.0",
-  "description": "Zeus-API for Magpie and OpenCode with per-key model discovery, native GPT and Claude requests and usage reporting",
+  "version": "0.1.1",
+  "description": "magpie-zeus connects Magpie and OpenCode to Zeus with per-key model discovery, native GPT and Claude requests and usage reporting",
   "type": "module",
   "main": "./opencode.mjs",
   "exports": { ".": "./opencode2.mjs", "./server": "./opencode.mjs" },
@@ -10,10 +10,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hopper9527/magpie-zeus-api.git"
+    "url": "git+https://github.com/hopper9527/magpie-zeus.git"
   },
   "magpie": {
-    "name": "Zeus-API 宙斯",
+    "name": "magpie-zeus",
     "icon": "https://zeusnorun.com/logo.png",
     "summary": {
       "zh": "填入 Zeus API Key，按密钥发现 GPT 和 Claude 模型，查看余额与今日用量。",

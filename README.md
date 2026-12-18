@@ -4,16 +4,23 @@
 
 ## 安装
 
-在已安装 Magpie 的电脑上打开 [Zeus-API 插件详情](https://usemagpie.ai/p/github/hopper9527/magpie-zeus-api)，确认发布者为 `hopper9527`，点击安装。也可以在「插件 → 添加插件」中填入 `github:hopper9527/magpie-zeus-api`。
+1. 打开 [Magpie](https://usemagpie.ai/zh/)，进入「插件 → 发现」。如果左侧有「扩展」，先展开它。
+2. **清空右上角搜索框**，等列表加载完成，滚动到页面底部，找到「已有想装的？」。
+3. 在底部安装框粘贴下面这一行，点击旁边的「安装」。
+
+```text
+hopper9527/magpie-zeus-api
+```
+
+输入搜索词时，Magpie 会隐藏底部安装框。也可以直接打开 [Zeus-API 插件详情](https://usemagpie.ai/p/github/hopper9527/magpie-zeus-api)，确认发布者为 `hopper9527` 后点击安装。已安装的用户直接登录即可。
 
 Windows 用户也可以[下载 ZIP 安装包](https://github.com/hopper9527/magpie-zeus-api/releases/latest/download/Zeus-API-Magpie-v0.1.0.zip)，解压到固定目录，双击 `Install-Zeus.cmd`。脚本会调用 Magpie 的命令行，完成登录并刷新每个密钥的模型。安装时请保留解压目录。任选一种安装方式即可。
 
 ## 在 Magpie 中使用
 
-1. 打开「插件」并添加 **Zeus-API 宙斯**。使用本地包时，请先解压到固定目录，再选择含有 `package.json` 的文件夹。Magpie 会直接读取该目录，请保留它。
-2. 在「供应商」里找到 **Zeus-API 宙斯**，点击登录，粘贴 Zeus 控制台签发的 API Key。登录时会校验密钥是否有可用的对话模型。
-3. 如果 GPT 和 Claude 使用不同的密钥，再添加一个账号，分别输入对应密钥。每次新增密钥或更改分组后，点一次「获取模型」或运行 `magpie provider refresh zeus-api`，让 Magpie 更新每个账号能使用的模型。
-4. 在 Codex、Claude Code 等智能体的模型列表中选择 `zeus-api/` 开头的模型。已有自定义供应商和智能体的默认模型保持原样。
+1. 在「供应商」里找到 **Zeus-API 宙斯**，点击登录，粘贴 Zeus 控制台签发的 API Key。登录时会校验密钥是否有可用的对话模型。
+2. 登录后点击「获取模型」。如果 GPT 和 Claude 使用不同的密钥，再添加一个账号，分别输入对应密钥。每次新增密钥或更改分组后，再点一次「获取模型」或运行 `magpie provider refresh zeus-api`。
+3. 在 Codex、Claude Code 等智能体的模型列表中选择 `zeus-api/` 开头的模型。已有自定义供应商和智能体的默认模型保持原样。
 
 使用终端时，请在交互提示中粘贴密钥。
 
@@ -40,7 +47,7 @@ magpie quota zeus-api
 
 ## English
 
-Open [the Magpie install page](https://usemagpie.ai/p/github/hopper9527/magpie-zeus-api) or run `magpie plugin add github:hopper9527/magpie-zeus-api`. Sign in to **Zeus-API 宙斯** with an API key from [zeusnorun.com](https://zeusnorun.com). Repeat sign-in for each key and run `magpie provider refresh zeus-api` after adding keys or changing groups. Select a `zeus-api/` model in your agent. Keep a local installation in place while using it.
+In Magpie, open Plugins → Discover and clear the search box. Paste `hopper9527/magpie-zeus-api` in the install field at the bottom of the page and click Install. You can also open [the Magpie install page](https://usemagpie.ai/p/github/hopper9527/magpie-zeus-api). Sign in to **Zeus-API 宙斯** with an API key from [zeusnorun.com](https://zeusnorun.com). Repeat sign-in for each key and run `magpie provider refresh zeus-api` after adding keys or changing groups. Select a `zeus-api/` model in your agent. Keep a local installation in place while using it.
 
 The provider reads each key's models from `/v1/models`. It routes GPT-5 and later, o-series and Codex to Responses, Claude to Messages, and other chat models to Chat Completions. Magpie shows the wallet and daily figures from `/v1/usage`. Keys linked to the same wallet share its balance, including when used through a custom provider or Relay Pool. This integration fixes the Zeus origin and selects the protocol per model without a dashboard login.
 
